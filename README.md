@@ -1,8 +1,8 @@
 # Semantic Bookmark AI
 
-🔗 **Live Frontend App (Streamlit):** [Click here to use the AI](https://semantic-bookmark-ai.streamlit.app)
+🔗 **Live Frontend App (Streamlit):** [Launch Streamlit Web App](https://semantic-bookmark-ai.streamlit.app)
 
-⚙️ **Live Backend API (Swagger UI):** [Click here to view the endpoints](https://semantic-bookmark-ai.onrender.com/docs)
+⚙️ **Live Backend API (Swagger UI):** [Explore Interactive Swagger Docs](https://semantic-bookmark-ai.onrender.com/docs)
 
 ---
 
@@ -33,10 +33,29 @@ https://github.com/user-attachments/assets/f507fbd0-f4f0-4513-bf99-91d787707fdc
 | AI SDK | Google GenAI SDK | Generates vectors and human-readable chat responses. |
 | Package Manager | uv | Dependency resolution, and virtual environments. |
 
+## System Architecture
+
+### 1. Ingestion & Embedding Pipeline
+When a user submits a URL, the FastAPI backend scrapes and chunks the webpage, generates 768-dimensional vector embeddings via Google Gemini, and stores both text and vectors into Supabase (`pgvector`).
+
+<div align="center">
+  <img src="assets/flow1.png" alt="Flow 1: Scrape & Embed Sequence Diagram" width="90%" />
+</div>
+
+### 2. Semantic RAG Search Pipeline
+When a user asks a question, the query is vectorized and matched against stored chunks using Cosine Similarity (`<=>`) in `pgvector`. The top-k relevant context chunks are then passed over to Gemini to produce a grounded response.
+
+<div align="center">
+  <img src="assets/flow2.png" alt="Flow 2: Semantic RAG Search Sequence Diagram" width="90%" />
+</div>
+
 ## Complete Project Structure
 
 ```text
 semantic-bookmark-ai/
+├── assets/
+│   ├── flow1.png         # Scrape & Embed Sequence Diagram
+│   └── flow2.png         # Semantic RAG Search Sequence Diagram
 ├── ai_service.py         # Gemini API logic, Prompt Engineering, and Tiktoken Chunking
 ├── app.py                # Streamlit Frontend Client
 ├── database.py           # Raw psycopg2 Supabase Connection & Table Initialization
