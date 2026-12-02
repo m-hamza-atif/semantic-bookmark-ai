@@ -10,6 +10,10 @@ Semantic Bookmark AI is a full-stack, AI-powered knowledge base that allows user
 
 Based on a 3-Tier Architecture, it combines a highly concurrent **FastAPI** backend with a **Streamlit** visual client. It utilizes **Google Gemini** for vector embeddings and text generation, and **Supabase (PostgreSQL + pgvector)** for mathematically performing Cosine Similarity searches to answer user queries via Retrieval-Augmented Generation (RAG).
 
+## Demo
+
+https://github.com/user-attachments/assets/f507fbd0-f4f0-4513-bf99-91d787707fdc
+
 ## Key Features
 
 * **Intelligent Web Scraping:** Automatically extracts readable text from URLs while gracefully handling edge cases such as invalid URLs, timeouts, blocked pages, and non-HTML content.
